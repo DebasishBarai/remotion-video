@@ -27,12 +27,14 @@ interface VideoCompositionProps {
   frames: Frame[];
   audioUrl: string;
   caption: CaptionItem[];
+  zoomEffect?: 'none' | 'in' | 'out';
 }
 
 export const VideoComposition: React.FC<VideoCompositionProps> = ({
   frames,
   audioUrl,
   caption,
+  zoomEffect = 'none',
 }) => {
   const { durationInFrames, fps } = useVideoConfig();
   const frame = useCurrentFrame();
@@ -68,13 +70,24 @@ export const VideoComposition: React.FC<VideoCompositionProps> = ({
     { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' }
   );
   
-  // Zoom in effect - starts at 1.0 and goes to 1.1 over the duration
-  const imageScale = interpolate(
-    frame % framesPerImage,
-    [0, framesPerImage],
-    [1.0, 1.1],
-    { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' }
-  );
+  // Zoom effect based on parameter
+  const getImageScale = () => {
+    if (zoomEffect === 'none') {
+      return 1.0; // No zoom
+    }
+    
+    const startScale = zoomEffect === 'in' ? 1.0 : 1.1;
+    const endScale = zoomEffect === 'in' ? 1.1 : 1.0;
+    
+    return interpolate(
+      frame % framesPerImage,
+      [0, framesPerImage],
+      [startScale, endScale],
+      { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' }
+    );
+  };
+  
+  const imageScale = getImageScale();
   
   return (
     <AbsoluteFill style={{ backgroundColor: '#000' }}>

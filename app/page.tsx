@@ -31,6 +31,19 @@ export default function Home() {
             triggerText="🎬 Watch Evolution Video"
             title="The Journey of Human Evolution"
             description="Experience billions of years of evolution in this immersive video journey"
+            zoomEffect="none"
+          />
+          <VideoDialog 
+            triggerText="🔍 Zoom In Version"
+            title="Evolution with Zoom In Effect"
+            description="Watch with a subtle zoom-in animation"
+            zoomEffect="in"
+          />
+          <VideoDialog 
+            triggerText="📷 Zoom Out Version"
+            title="Evolution with Zoom Out Effect"
+            description="Watch with a subtle zoom-out animation"
+            zoomEffect="out"
           />
           <a
             className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 w-full sm:w-auto md:w-[158px]"

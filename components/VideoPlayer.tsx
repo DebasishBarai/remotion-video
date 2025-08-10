@@ -11,11 +11,13 @@ const totalDurationInFrames = Math.ceil((caption[caption.length - 1]?.end || 270
 interface VideoPlayerProps {
   width?: number;
   height?: number;
+  zoomEffect?: 'none' | 'in' | 'out';
 }
 
 export const VideoPlayer: React.FC<VideoPlayerProps> = ({
   width = 380,
   height = 675,
+  zoomEffect = 'none',
 }) => {
   const [dimensions, setDimensions] = useState({ width, height });
 
@@ -40,6 +42,7 @@ export const VideoPlayer: React.FC<VideoPlayerProps> = ({
             frames,
             audioUrl,
             caption,
+            zoomEffect,
           }}
           durationInFrames={totalDurationInFrames}
           fps={30}

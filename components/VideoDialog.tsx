@@ -15,12 +15,14 @@ interface VideoDialogProps {
   triggerText?: string;
   title?: string;
   description?: string;
+  zoomEffect?: 'none' | 'in' | 'out';
 }
 
 export const VideoDialog: React.FC<VideoDialogProps> = ({
   triggerText = "Play Video",
   title = "Evolution Video",
   description = "Watch the story of human evolution unfold",
+  zoomEffect = 'none',
 }) => {
   const [isOpen, setIsOpen] = useState(false);
 
@@ -42,7 +44,7 @@ export const VideoDialog: React.FC<VideoDialogProps> = ({
           </DialogDescription>
         </DialogHeader>
         <div className="flex justify-center items-center w-full">
-          <VideoPlayer width={380} height={675} />
+          <VideoPlayer width={380} height={675} zoomEffect={zoomEffect} />
         </div>
       </DialogContent>
     </Dialog>
