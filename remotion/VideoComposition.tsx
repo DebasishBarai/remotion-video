@@ -54,60 +54,25 @@ export const VideoComposition: React.FC<VideoCompositionProps> = ({
     (word) => word.start <= currentTimeMs && word.end > currentTimeMs
   );
   
-  // Create caption text with only current word
-  const renderCaptions = () => {
-    // Find the currently playing word
-    const currentWord = caption.find(
-      (word) => word.start <= currentTimeMs && word.end > currentTimeMs
-    );
-    
-    // If no word is currently playing, show nothing
-    if (!currentWord) {
-      return null;
-    }
-    
-    // Calculate progress within the current word for smoother animation
-    const wordProgress = Math.min(1, (currentTimeMs - currentWord.start) / (currentWord.end - currentWord.start));
-    
-    return (
-      <span
-        style={{
-          color: '#FFD700', // Bright yellow for current word
-          backgroundColor: 'rgba(255, 215, 0, 0.3)',
-          padding: '4px 8px',
-          borderRadius: '8px',
-          border: '2px solid rgba(255, 215, 0, 0.6)',
-          fontWeight: 'bold',
-          textShadow: '0 0 12px rgba(255, 215, 0, 1), 2px 2px 4px rgba(0,0,0,0.9)',
-          transform: 'scale(1.1)',
-          display: 'inline-block',
-          position: 'relative' as const,
-          transition: 'all 0.15s ease-out',
-        }}
-      >
-        {currentWord.text}
-        <span
-          style={{
-            position: 'absolute' as const,
-            bottom: '-2px',
-            left: '0',
-            height: '3px',
-            backgroundColor: '#FFD700',
-            width: `${wordProgress * 100}%`,
-            transition: 'width 0.1s linear',
-            borderRadius: '1px',
-            boxShadow: '0 0 4px rgba(255, 215, 0, 0.8)',
-          }}
-        />
-      </span>
-    );
+  // Get current word to display
+  const getCurrentWord = () => {
+    const currentWord = currentWords[0];
+    return currentWord ? currentWord.text : '';
   };
   
-  // Animation for image transitions
+  // Animation for image transitions and zoom effect
   const imageOpacity = interpolate(
     frame % framesPerImage,
     [0, 10, framesPerImage - 10, framesPerImage],
     [0, 1, 1, 0],
+    { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' }
+  );
+  
+  // Zoom in effect - starts at 1.0 and goes to 1.1 over the duration
+  const imageScale = interpolate(
+    frame % framesPerImage,
+    [0, framesPerImage],
+    [1.0, 1.1],
     { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' }
   );
   
@@ -125,13 +90,13 @@ export const VideoComposition: React.FC<VideoCompositionProps> = ({
             height: '100%',
             objectFit: 'cover',
             opacity: imageOpacity,
+            transform: `scale(${imageScale})`,
+            transition: 'transform 0.1s ease-out',
           }}
         />
       </AbsoluteFill>
       
-
-      
-      {/* Live Captions in Center */}
+      {/* Current Word Overlay */}
       <AbsoluteFill
         style={{
           justifyContent: 'center',
@@ -152,9 +117,11 @@ export const VideoComposition: React.FC<VideoCompositionProps> = ({
             maxWidth: '90%',
           }}
         >
-          {renderCaptions()}
+          {getCurrentWord()}
         </div>
       </AbsoluteFill>
+      
+
     </AbsoluteFill>
   );
 }; 
